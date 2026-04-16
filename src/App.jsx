@@ -3,17 +3,18 @@ import { useState, useEffect } from "react";
 const tabs = ["Overview", "Monthly Plan", "Daily Schedule", "Timetable", "DSA Tracker", "Projects", "Resources", "Content Calendar", "Checklist"];
 
 const newTimetable = [
-  { time: "6:00 AM", duration: "15 min", activity: "Wake up, Fresh up, Hydrate", type: "personal" },
-  { time: "6:15 AM", duration: "3.75 hrs", activity: "Study Session #1", type: "study" },
-  { time: "10:00 AM", duration: "1 hr", activity: "Break (Proteins > Carbs)", type: "break" },
-  { time: "11:00 AM", duration: "2.5 hrs", activity: "Study Session #2", type: "study" },
-  { time: "1:30 PM", duration: "1 hr", activity: "Lunch (Don't crash, Less Calories)", type: "break" },
-  { time: "2:30 PM", duration: "3 hrs", activity: "Study Session #3", type: "study" },
-  { time: "5:30 PM", duration: "1 hr", activity: "Active Recall, Feynman Technique", type: "study" },
-  { time: "6:30 PM", duration: "1.5 hrs", activity: "Break", type: "break" },
-  { time: "8:00 PM", duration: "1 hr", activity: "Organize desk, Plan for the next day, Reward", type: "personal" },
-  { time: "9:00 PM", duration: "2 hrs", activity: "Private Time", type: "personal" },
-  { time: "11:00 PM", duration: "6 hrs", activity: "Sleep", type: "personal" }
+  { time: "1:30 AM", duration: "7 hrs", activity: "Sleep", desc: "Non-negotiable. Tired brains can't do DSA." },
+  { time: "8:30 AM", duration: "1.5 hrs", activity: "Morning Routine", desc: "Wake up, breakfast with Amma. No phone. Protect this block." },
+  { time: "10:00 AM", duration: "3 hrs", activity: "SESSION 1", desc: "1.5h: learn concept. 1.5h: solve 3–5 problems on that topic completely." },
+  { time: "1:00 PM", duration: "1 hr", activity: "Lunch Break", desc: "No screens. Fully disconnect. Eat well." },
+  { time: "2:00 PM", duration: "2 hrs", activity: "SESSION 2", desc: "No new learning. 25-min timer per problem. Pure pattern recognition training." },
+  { time: "4:00 PM", duration: "1 hr", activity: "Break + Script Video", desc: "Rest for 40 min. Use 20 min to script what you'll post tonight." },
+  { time: "5:00 PM", duration: "2 hrs", activity: "SESSION 3", desc: "Open editor and write project code. (Months 1–2: revision + 2 easy problems)." },
+  { time: "7:00 PM", duration: "2 hrs", activity: "Gym + Eat + Decompress", desc: "Physical health = mental clarity. Don't skip this to study more." },
+  { time: "9:00 PM", duration: "1 hr", activity: "Time with Amma", desc: "No exceptions. Your support system keeps you going for 7 months." },
+  { time: "10:00 PM", duration: "1 hr", activity: "Content Creation", desc: "Record -> Edit -> Upload. Do this FIRST or you'll skip it." },
+  { time: "11:00 PM", duration: "1.5 hrs", activity: "Personal Time", desc: "Protected. No studying bleeds into this." },
+  { time: "12:30 AM", duration: "30 min", activity: "Wind Down + Plan Next Day", desc: "Read a blog. Write tomorrow's 3 goals. No intense DSA." }
 ];
 
 const COLOR = {
@@ -528,20 +529,23 @@ export default function App() {
         {/* TIMETABLE (NEW) */}
         {activeTab === "Timetable" && (
           <div>
-            <SectionTitle>Intense Protocol</SectionTitle>
+            <SectionTitle>Corrected Protocol</SectionTitle>
             <Card style={{ padding: 24, background: COLOR.grayLight }}>
-              <div style={{ fontSize: 15, color: COLOR.textMuted, fontWeight: 500 }}>10 hours deep work · 3.5 hours break/reward · 6 hours sleep</div>
+              <div style={{ fontSize: 14, color: COLOR.textMuted, fontWeight: 500, letterSpacing: "0.5px" }}>7h Study · 1h Content · 2h Gym · 1h Amma · 1.5h Personal · 7h Sleep</div>
             </Card>
 
             <div style={{ marginTop: 40, borderLeft: `1px solid ${COLOR.grayBorder}`, marginLeft: 24, paddingLeft: 40 }}>
               {newTimetable.map((slot, i) => (
-                <div key={i} style={{ display: "flex", gap: 32, marginBottom: 24, alignItems: "flex-start", position: "relative" }}>
+                <div key={i} style={{ display: "flex", gap: 32, marginBottom: 32, alignItems: "flex-start", position: "relative" }}>
                   <div style={{ position: "absolute", left: -45, top: 4, width: 9, height: 9, borderRadius: 5, background: COLOR.white, border: `2px solid ${COLOR.textMuted}` }}></div>
                   <div style={{ minWidth: 80, fontWeight: 600, color: COLOR.textMuted, fontSize: 14, paddingTop: 0 }}>{slot.time}</div>
-                  <div style={{ flex: 1, paddingBottom: 24, borderBottom: i !== newTimetable.length - 1 ? `1px dotted ${COLOR.grayBorder}` : "none" }}>
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 16, flexWrap: "wrap" }}>
-                      <span style={{ fontSize: 16, color: COLOR.textMain, fontWeight: 500 }}>{slot.activity}</span>
-                      <span style={{ fontSize: 13, color: COLOR.textMuted, fontWeight: 600, background: COLOR.grayLight, padding: "4px 12px", borderRadius: 20, letterSpacing: "0.5px" }}>{slot.duration}</span>
+                  <div style={{ flex: 1, paddingBottom: 32, borderBottom: i !== newTimetable.length - 1 ? `1px dotted ${COLOR.grayBorder}` : "none" }}>
+                    <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16 }}>
+                        <span style={{ fontSize: 17, color: COLOR.textMain, fontWeight: 600 }}>{slot.activity}</span>
+                        <span style={{ fontSize: 12, color: COLOR.textMuted, fontWeight: 700, background: COLOR.grayLight, padding: "4px 12px", borderRadius: 20, letterSpacing: "1px" }}>{slot.duration}</span>
+                      </div>
+                      <div style={{ fontSize: 15, color: COLOR.textMuted, lineHeight: 1.5 }}>{slot.desc}</div>
                     </div>
                   </div>
                 </div>
@@ -551,9 +555,9 @@ export default function App() {
             <Card style={{ marginTop: 40, borderTop: `4px solid ${COLOR.accent}` }}>
               <div style={{ fontWeight: 700, color: COLOR.textMain, marginBottom: 16, fontSize: 16 }}>Execution Warning</div>
               <div style={{ fontSize: 15, lineHeight: 1.8, color: COLOR.textMuted }}>
-                — This is a very high-intensity protocol mapped exactly to your uploaded schedule.<br />
-                — Guard your 6 hours of sleep viciously; any less and your algorithmic memory retention drops dramatically.<br />
-                — Limit carbohydrates at 10 AM and 1:30 PM to avoid the post-meal cognitive crash.
+                — <strong style={{ color: COLOR.textMain }}>7 Hours of study</strong> is the absolute limit before diminishing returns hit.<br />
+                — <strong style={{ color: COLOR.textMain }}>Time with Amma</strong> is strictly blocked at 9:00 PM. Protect it fiercely.<br />
+                — <strong style={{ color: COLOR.textMain }}>No Doomscrolling.</strong> 1:00 AM Lights Out is an immutable rule.
               </div>
             </Card>
           </div>
