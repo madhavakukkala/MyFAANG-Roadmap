@@ -1,6 +1,20 @@
 import { useState, useEffect } from "react";
 
-const tabs = ["Overview", "Monthly Plan", "Daily Schedule", "DSA Tracker", "Projects", "Resources", "Content Calendar", "Checklist"];
+const tabs = ["Overview", "Monthly Plan", "Daily Schedule", "Timetable", "DSA Tracker", "Projects", "Resources", "Content Calendar", "Checklist"];
+
+const newTimetable = [
+  { time: "6:00 AM", duration: "15 min", activity: "Wake up, Fresh up, Hydrate", type: "personal" },
+  { time: "6:15 AM", duration: "3.75 hrs", activity: "Study Session #1", type: "study" },
+  { time: "10:00 AM", duration: "1 hr", activity: "Break (Proteins > Carbs)", type: "break" },
+  { time: "11:00 AM", duration: "2.5 hrs", activity: "Study Session #2", type: "study" },
+  { time: "1:30 PM", duration: "1 hr", activity: "Lunch (Don't crash, Less Calories)", type: "break" },
+  { time: "2:30 PM", duration: "3 hrs", activity: "Study Session #3", type: "study" },
+  { time: "5:30 PM", duration: "1 hr", activity: "Active Recall, Feynman Technique", type: "study" },
+  { time: "6:30 PM", duration: "1.5 hrs", activity: "Break", type: "break" },
+  { time: "8:00 PM", duration: "1 hr", activity: "Organize desk, Plan for the next day, Reward", type: "personal" },
+  { time: "9:00 PM", duration: "2 hrs", activity: "Private Time", type: "personal" },
+  { time: "11:00 PM", duration: "6 hrs", activity: "Sleep", type: "personal" }
+];
 
 const COLOR = {
   white: "#FFFFFF",
@@ -506,6 +520,40 @@ export default function App() {
                 — Family / Relationship Time: Protect connection<br />
                 — Rest (7h): Deprivation destroys algorithmic retention<br />
                 — Physical Training: Health fuels mental clarity
+              </div>
+            </Card>
+          </div>
+        )}
+
+        {/* TIMETABLE (NEW) */}
+        {activeTab === "Timetable" && (
+          <div>
+            <SectionTitle>Intense Protocol</SectionTitle>
+            <Card style={{ padding: 24, background: COLOR.grayLight }}>
+              <div style={{ fontSize: 15, color: COLOR.textMuted, fontWeight: 500 }}>10 hours deep work · 3.5 hours break/reward · 6 hours sleep</div>
+            </Card>
+
+            <div style={{ marginTop: 40, borderLeft: `1px solid ${COLOR.grayBorder}`, marginLeft: 24, paddingLeft: 40 }}>
+              {newTimetable.map((slot, i) => (
+                <div key={i} style={{ display: "flex", gap: 32, marginBottom: 24, alignItems: "flex-start", position: "relative" }}>
+                  <div style={{ position: "absolute", left: -45, top: 4, width: 9, height: 9, borderRadius: 5, background: COLOR.white, border: `2px solid ${COLOR.textMuted}` }}></div>
+                  <div style={{ minWidth: 80, fontWeight: 600, color: COLOR.textMuted, fontSize: 14, paddingTop: 0 }}>{slot.time}</div>
+                  <div style={{ flex: 1, paddingBottom: 24, borderBottom: i !== newTimetable.length - 1 ? `1px dotted ${COLOR.grayBorder}` : "none" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 16, flexWrap: "wrap" }}>
+                      <span style={{ fontSize: 16, color: COLOR.textMain, fontWeight: 500 }}>{slot.activity}</span>
+                      <span style={{ fontSize: 13, color: COLOR.textMuted, fontWeight: 600, background: COLOR.grayLight, padding: "4px 12px", borderRadius: 20, letterSpacing: "0.5px" }}>{slot.duration}</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <Card style={{ marginTop: 40, borderTop: `4px solid ${COLOR.accent}` }}>
+              <div style={{ fontWeight: 700, color: COLOR.textMain, marginBottom: 16, fontSize: 16 }}>Execution Warning</div>
+              <div style={{ fontSize: 15, lineHeight: 1.8, color: COLOR.textMuted }}>
+                — This is a very high-intensity protocol mapped exactly to your uploaded schedule.<br />
+                — Guard your 6 hours of sleep viciously; any less and your algorithmic memory retention drops dramatically.<br />
+                — Limit carbohydrates at 10 AM and 1:30 PM to avoid the post-meal cognitive crash.
               </div>
             </Card>
           </div>
