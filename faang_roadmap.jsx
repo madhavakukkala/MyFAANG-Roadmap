@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-const tabs = ["Overview", "Monthly Plan", "Daily Schedule", "Timetable", "DSA Tracker", "Projects", "Resources", "Content Calendar", "Checklist"];
+const tabs = ["Overview", "Monthly Plan", "Timetable", "DSA Tracker", "Projects", "Resources", "Content Calendar", "Checklist"];
 
 const newTimetable = [
   { time: "1:30 AM", duration: "7 hrs", activity: "Sleep", desc: "Non-negotiable. Tired brains can't do DSA." },
@@ -155,23 +155,7 @@ const months = [
   }
 ];
 
-const dailySchedule = [
-  { time: "5:30 AM", duration: "30 min", activity: "Wake up + morning routine", type: "personal" },
-  { time: "6:00 AM", duration: "1.5 hrs", activity: "Gym", type: "personal" },
-  { time: "7:30 AM", duration: "30 min", activity: "Breakfast + quick review of yesterday's notes", type: "study" },
-  { time: "8:00 AM", duration: "2 hrs", activity: "DEEP LEARNING BLOCK — New concept/topic", type: "study" },
-  { time: "10:00 AM", duration: "15 min", activity: "Break + hydrate", type: "break" },
-  { time: "10:15 AM", duration: "1.75 hrs", activity: "CODING BLOCK — LeetCode problems (focused)", type: "study" },
-  { time: "12:00 PM", duration: "1 hr", activity: "Lunch + rest (no screens)", type: "break" },
-  { time: "1:00 PM", duration: "2 hrs", activity: "Freelance graphic design work", type: "work" },
-  { time: "3:00 PM", duration: "2.5 hrs", activity: "PROJECT / DEV WORK or CS Fundamentals", type: "study" },
-  { time: "5:30 PM", duration: "1 hr", activity: "CONTENT CREATION — Write post/record reel", type: "content" },
-  { time: "6:30 PM", duration: "1 hr", activity: "Revision block — flashcards, notes review, weak topics", type: "study" },
-  { time: "7:30 PM", duration: "1 hr", activity: "Dinner + free time / walk", type: "personal" },
-  { time: "8:30 PM", duration: "1 hr", activity: "Family + Relationship time (FIXED)", type: "personal" },
-  { time: "9:30 PM", duration: "1 hr", activity: "Reading / Wind down (NO SCREENS)", type: "personal" },
-  { time: "10:30 PM", duration: "7 hrs", activity: "Sleep (NON-NEGOTIABLE)", type: "personal" },
-];
+
 
 const dsaTopics = [
   { topic: "Arrays", easy: 20, medium: 15, hard: 3, month: 2, pattern: "Two pointers, sliding window, prefix sum" },
@@ -492,39 +476,7 @@ export default function App() {
           </div>
         )}
 
-        {/* DAILY SCHEDULE */}
-        {activeTab === "Daily Schedule" && (
-          <div>
-            <SectionTitle>Daily Routine</SectionTitle>
-            <Card style={{ padding: 24, background: COLOR.grayLight }}>
-              <div style={{ fontSize: 15, color: COLOR.textMuted, fontWeight: 500 }}>7.5 hours deep work · 2 hours freelance · 1.5 hours physical · 7 hours recovery</div>
-            </Card>
 
-            <div style={{ marginTop: 40, borderLeft: `1px solid ${COLOR.grayBorder}`, marginLeft: 24, paddingLeft: 40 }}>
-              {dailySchedule.map((slot, i) => (
-                <div key={i} style={{ display: "flex", gap: 32, marginBottom: 24, alignItems: "flex-start", position: "relative" }}>
-                  <div style={{ position: "absolute", left: -45, top: 4, width: 9, height: 9, borderRadius: 5, background: COLOR.white, border: `2px solid ${COLOR.textMuted}` }}></div>
-                  <div style={{ minWidth: 80, fontWeight: 600, color: COLOR.textMuted, fontSize: 14, paddingTop: 0 }}>{slot.time}</div>
-                  <div style={{ flex: 1, paddingBottom: 24, borderBottom: i !== dailySchedule.length - 1 ? `1px dotted ${COLOR.grayBorder}` : "none" }}>
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 16, flexWrap: "wrap" }}>
-                      <span style={{ fontSize: 16, color: COLOR.textMain, fontWeight: 500 }}>{slot.activity}</span>
-                      <span style={{ fontSize: 13, color: COLOR.textMuted, fontWeight: 600, background: COLOR.grayLight, padding: "4px 12px", borderRadius: 20, letterSpacing: "0.5px" }}>{slot.duration}</span>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <Card style={{ marginTop: 40, borderTop: `4px solid ${COLOR.textMuted}` }}>
-              <div style={{ fontWeight: 700, color: COLOR.textMain, marginBottom: 16, fontSize: 16 }}>Strict Constants</div>
-              <div style={{ fontSize: 15, lineHeight: 1.8, color: COLOR.textMuted }}>
-                — Family / Relationship Time: Protect connection<br />
-                — Rest (7h): Deprivation destroys algorithmic retention<br />
-                — Physical Training: Health fuels mental clarity
-              </div>
-            </Card>
-          </div>
-        )}
 
         {/* TIMETABLE (NEW) */}
         {activeTab === "Timetable" && (
